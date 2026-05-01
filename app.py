@@ -305,14 +305,16 @@ with tab1:
 请开始创作：
 """
                         
-                        system_prompt = build_system_prompt(template)
+                        system_prompt = build_system_prompt(template, novel_length)
                         
                         full_prompt = system_prompt + "\n\n" + user_prompt
                         
                         with st.expander("📝 查看完整Prompt", expanded=False):
                             st.text(full_prompt)
                         
-                        st.info("正在调用 MiMo 大模型生成小说，这可能需要1-2分钟...")
+                        st.info("正在调用 MiMo 大模型生成小说，这可能需要2-3分钟...")
+                        
+                        max_tokens_needed = int(novel_length * 3.5)
                         
                         novel_content = client.chat(
                             messages=[
@@ -320,7 +322,7 @@ with tab1:
                                 {"role": "user", "content": user_prompt}
                             ],
                             temperature=temperature,
-                            max_tokens=16000
+                            max_tokens=max_tokens_needed
                         )
                         
                         st.session_state.generated_novel = {

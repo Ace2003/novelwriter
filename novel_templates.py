@@ -476,7 +476,7 @@ def get_template(category: str) -> NovelTemplate:
     return NOVEL_TEMPLATES.get(category)
 
 
-def build_system_prompt(template: NovelTemplate) -> str:
+def build_system_prompt(template: NovelTemplate, target_word_count: int = 9000) -> str:
     prompt = f"""你是一位专业的女频短篇小说作家，擅长创作{template.category}类型的小说。
 
 【核心套路】
@@ -507,14 +507,30 @@ def build_system_prompt(template: NovelTemplate) -> str:
 【签约要点】
 {chr(10).join(f'- {tip}' for tip in template.signing_tips)}
 
-写作要求：
+【重要：字数要求】
+本次创作要求：
+- 目标字数：{target_word_count} 字（汉字）
+- 最低要求：{target_word_count - 500} 字
+- 理想范围：{target_word_count - 200} 到 {target_word_count + 500} 字
+
+【写作要求】
 1. 开篇300字内必须抛出核心冲突，抓住读者（番茄/头条等平台读者平均停留时间只有3秒）
 2. 情绪节奏要清晰，按照上述结构推进
 3. 爽点要密集，让读者有"追更欲望"
 4. 人物要有层次感，拒绝工具人
 5. 细节要真实，情感要真挚
-6. 字数控制在8000-10000字
+6. 字数必须达标！不要提前结束，不要虎头蛇尾
+7. 每个阶段都要写满，不要省略，不要压缩
+8. 如果发现字数不够，请增加细节描写、增加对话、增加内心独白
+
+【字数控制技巧】
+- 每个阶段都要详细展开，不要一笔带过
+- 增加环境描写、动作描写、心理描写
+- 增加对话细节，不要太简洁
+- 增加过渡段落，让情节更流畅
+- 如果某一阶段写短了，可以增加回忆、闪回、配角视角
 
 请根据用户提供的信息，创作一篇高质量的{template.category}小说。
+记住：字数必须达标！不要提前结束！
 """
     return prompt
